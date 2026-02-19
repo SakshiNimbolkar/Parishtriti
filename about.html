@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Parishkriti</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('./img/i5.jpg') no-repeat center center/cover;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo img {
+            height: 100px;
+            margin-right: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+            position: absolute;
+            right: 150px;
+        }
+
+        .nav-links li {
+            display: inline;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 64, 129, 0.7);
+        }
+
+        /* Flex container for both sections */
+        .content-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            /* Ensures equal height */
+            gap: 30px;
+            margin: 171px 150px -29px 270px;
+            max-width: 1000px;
+            flex-wrap: wrap;
+        }
+
+        /* Common styles for both sections */
+        .about-container,
+        .video-container {
+            flex: 1;
+            width: 450px;
+            min-height: 300px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1.5s ease-in-out forwards;
+        }
+
+        /* Text Styling */
+        .about-container h1 {
+            font-size: 30px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .about-container p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        /* Video Styling */
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .content-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-container,
+            .video-container {
+                width: 100%;
+                min-height: auto;
+            }
+        }
+
+        /* Button Styling */
+        .team-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        .team-button a {
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+        }
+
+        .team-button a:hover {
+            background: linear-gradient(45deg, #2575fc, #ff4081);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+
+            <img src="./img/logo.png" alt="Parishkriti Logo">
+            Parishkriti
+
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="event.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content-container">
+        <!-- About Text -->
+        <div class="about-container">
+            <h1>About Parishkriti</h1>
+            <p>Parishkriti, like its meaning for process of perfection, is an abbreviation to Energize, to Lavish, to
+                Amplify and to Notarize the free-lance spirits of the students. It is a fete with a promise, a promise
+                to
+                render a plethora of pleasure and opportunities without compromising on the merry-making that comes
+                along.
+                In a world of unimaginable diversity, it stands out like a Mosaic at an exhibition. On the grounds tread
+                by
+                Great Sages of Central Maharashtrian plains, we take a great pleasure to welcome all spirits in the
+                quest of
+                the best.</p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-container">
+            <video controls>
+                <source src="./img/intro.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Button at Bottom Center -->
+    <div class="team-button">
+        <a href="event.html">7th March 2025 to 8th March 2025</a>
+    </div>
+    </div>
+</body>
+
+</html>

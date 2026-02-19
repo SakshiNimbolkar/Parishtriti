@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parishkriti - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('./img/h.avif') no-repeat center center/cover;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 95%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo img {
+            height: 100px;
+            margin-right: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li {
+            display: inline;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 64, 129, 0.7);
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .hero p {
+            margin-top: 5px;
+            /* Reduced */
+        }
+
+        .circular-frame {
+            width: 120px;
+            /* Reduce size */
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #ff4081;
+            position: absolute;
+            top: 150px;
+            /* Position it below the navbar */
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+
+        }
+
+        .circular-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeIn 1.5s ease-in-out;
+
+
+        }
+
+        /* Adjust .hero to position elements correctly */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin-top: 160px;
+            /* Space for the image */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blinkCursor {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        h1 {
+            margin-top: 100px;
+            font-size: 55px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #ff4081;
+            width: 0;
+            animation: typewriter 3s steps(20, end) forwards, blinkCursor 0.8s infinite;
+        }
+
+        .event-info {
+            text-align: center;
+            margin-top: 10px;
+            /* Increased spacing */
+        }
+
+        .event-info h2 {
+            font-size: 20px;
+
+            /* Slightly increased font */
+            margin: 10px 0;
+        }
+
+        .event-info p {
+            font-weight: bold;
+            font-size: 35px;
+            /* Slightly increased font */
+            margin: 5px 0;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 60px;
+            /* Adjusted for balance */
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            /* Moved text toward center */
+            padding: 0 80px;
+            font-size: 22px;
+            /* Increased font size */
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .sponsor-btn {
+            margin-top: 5px;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+        }
+
+        .sponsor-btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #2575fc, #ff4081);
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #2b0606;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            max-width: 80%;
+            box-shadow: 0px 0px 20px rgba(255, 64, 129, 0.7);
+            animation: fadeInModal 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .sponsor-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .sponsor-section h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .sponsor-logos img {
+            width: 100px;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .sponsor-logos img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+
+            <img src="./img/logo.png" alt="Parishkriti Logo">
+            Parishkriti
+
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="event.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <div class="hero">
+            <div class="circular-frame">
+                <a href="https://www.ssgmce.ac.in/" target="_blank">
+                    <img src="./img/s2.jpg" alt="Parishkriti Image"></a>
+            </div>
+            <h1>Parishkriti-2025</h1>
+            <p> <b> The Creative Breath of Ignited Minds </b> </p>
+        </div>
+
+        <div class="event-info">
+            <h2>Shri Sant Gajanan Maharaj College Of Engineering, Shegaon 444-203</h2>
+            <p>Department of Business Administration and Research</p>
+
+        </div>
+        <div class="sponsor-section">
+            <h3>Sponsored By</h3>
+            <div class="sponsor-logos">
+                <img src="./img/s1.jpg" alt="Sponsor 1">
+                <img src="./img/sp2.jpg" alt="Sponsor 2">
+                <img src="./img/s3.jpg" alt="Sponsor 3">
+                <img src="./img/s4.jpg" alt="Sponsor 4">
+                <img src="./img/s5.jpg" alt="Sponsor 5">
+                <img src="./img/s6.jpg" alt="Sponsor 4">
+                <img src="./img/s7.jpg" alt="Sponsor 5">
+            </div>
+        </div>
+    </header>
+</body>
+
+</html>

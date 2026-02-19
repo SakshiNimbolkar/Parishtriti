@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Parishkriti</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('./img/i5.avif') no-repeat center center/cover;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 95%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo img {
+            height: 100px;
+            margin-right: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 64, 129, 0.7);
+        }
+
+        .events-container {
+            max-width: 1200px;
+            margin: 150px auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .event-item {
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .event-item img {
+            width: 100%;
+            border-radius: 15px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .details-button {
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            color: white;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+            z-index: 10;
+            max-width: 90%;
+            width: 300px;
+            text-align: center;
+        }
+
+        .close-modal {
+            margin-top: 10px;
+            background: red;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            color: white;
+        }
+
+        /* Button Styling */
+        .team-button {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+
+        .team-button a {
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: 0.3s ease-in-out;
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+        }
+
+        .team-button a:hover {
+            background: linear-gradient(45deg, #2575fc, #ff4081);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+
+            <img src="./img/logo.png" alt="Parishkriti Logo">
+            Parishkriti
+
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="event.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+    <div class="events-container">
+        <h1>Check our Events</h1>
+        <div class="events-grid">
+            <div class="event-item">
+                <img src="./img/e1.jpg" alt="Movie Mania">
+                <h3>Movie Mania</h3>
+                <p class="coordinator">Coordinator: Avantee Patil</p>
+                <button class="details-button"
+                    onclick="openModal(this, 'Movie Mania', '7th March 2025 & 8th March 2025', 'Schedule will be communicated separately','MBA Department SSGMCE Shegaon','offline','https://forms.gle/aRg19BekzzYxxYRWA')">Details</button>
+                <a href="https://forms.gle/aRg19BekzzYxxYRWA" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+            <div class="event-item">
+                <img src="./img/e2.jpg" alt="CBL">
+                <h3>CBL</h3>
+                <p class="coordinator">Coordinator: Pragati Rekhate</p>
+                <button class="details-button"
+                    onclick="openModal(this,'Community-Based Learning Program',  '7th and 8th March 2025',    'Schedule will be communicated separately',       'MBA Department, SSGMCE, Shegaon',     'Offline',   'https://forms.gle/g6ho1weWaGWriFi37')">Details</button>
+                <a href="https://forms.gle/g6ho1weWaGWriFi37" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+            <div class="event-item">
+                <img src="./img/e3.jpg" alt="Code Combat">
+                <h3>Paper Presentation</h3>
+                <p class="coordinator">Coordinator: Sakshi Chavahan</p>
+                <button class="details-button"
+                    onclick="openModal(this, 'Paper Presentation Session', 
+                '07/03/2025', 
+                'Schedule will be communicated separately', 
+                'MBA Department, SSGMCE, Shegaon', 
+                'Offline', 
+                'https://docs.google.com/forms/d/e/1FAIpQLSdmF0_fN9mxq59eCVheMywWLTRJuluvtay4Fp25Pkk29uFV1w/viewform?usp=header')">Details</button>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdmF0_fN9mxq59eCVheMywWLTRJuluvtay4Fp25Pkk29uFV1w/viewform?usp=header"
+                    class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+
+
+            <div class="event-item">
+                <img src="./img/e5.jpg" alt="Code Combat">
+                <h3>Online Excel Quiz</h3>
+                <p class="coordinator">Coordinator: Mayur Ingle</p>
+                <button class="details-button" onclick="openModal(this,  'Online Excel Quiz', 
+                '05/03/2025', 
+                '7:00 PM to 7:30 PM', 
+                'Online', 
+                'Online',
+                'https://forms.gle/b66yiVo5gCBDkLmU9')">Details</button>
+                <a href="https://forms.gle/b66yiVo5gCBDkLmU9" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+
+            <div class="event-item">
+                <img src="./img/e6.jpg" alt="Code Combat">
+                <h3>Online Stock Market Quiz</h3>
+                <p class="coordinator">Coordinator: Vaishnavi Sonone</p>
+                <button class="details-button" onclick="openModal(this, 'Stock Market Quiz Challenge 2025', 
+                '06/03/2025', 
+                '7:00 PM', 
+                'Online', 
+                'Online',
+                'https://forms.gle/oJs3dfuGdG9XKLiN7')">Details</button>
+                <a href="https://forms.gle/oJs3dfuGdG9XKLiN7" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+
+            <div class="event-item">
+                <img src="./img/e7.jpg" alt="Code Combat">
+                <h3>Business Quiz</h3>
+                <p class="coordinator">Coordinator: Aachal Kaware</p>
+                <button class="details-button" onclick="openModal(this,'Business Quiz Competition', 
+                '07/03/2025', 
+                '12:00 PM - 2:00 PM', 
+                'MBA Department, SSGMCE, Shegaon', 'Offline',
+                'https://forms.gle/FsjXryDBcEjsdCWd7')">Details</button>
+                <a href="https://forms.gle/FsjXryDBcEjsdCWd7" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+
+            <div class="event-item">
+                <img src="./img/e9.jpg" alt="Code Combat">
+                <h3>Online IKS Quiz</h3>
+                <p class="coordinator">Coordinator: Yash Adhe</p>
+                <button class="details-button" onclick="openModal(this,'Online IKS Quiz', 
+                 '04/03/2025', 
+                 '07:00 PM', 
+                  'Online', 'Online',
+                  'https://forms.gle/FxQEqHAf1seGnWjH9')">Details</button>
+                <a href="https://forms.gle/FxQEqHAf1seGnWjH9" class="details-button" target="_blank">Register</a>
+                <div class="modal">
+                    <p class="modal-content"></p>
+                    <button class="close-modal" onclick="closeModal(this)">Close</button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Button at Bottom Center -->
+        <div class="team-button">
+            <a href="team.html">Meet Our Team</a>
+        </div>
+    </div>
+
+    <script>
+        function openModal(button, title, date, time, venue, mode, registrationLink) {
+            let eventItem = button.closest('.event-item'); // Get the parent event div
+            let modal = eventItem.querySelector('.modal'); // Find the modal inside it
+            let modalContent = modal.querySelector('.modal-content'); // Update content
+
+            modalContent.innerHTML = `
+            <h2>📢 ${title}</h2> 
+            <p>📅 <strong>Date:</strong> ${date}</p>
+            <p>⏰ <strong>Time:</strong> ${time}</p>
+            <p>📍 <strong>Venue:</strong> ${venue}</p>
+            <p>🖥️ <strong>Mode:</strong> ${mode}</p>
+            <p>📝 <a href="${registrationLink}" target="_blank" class="details-button">Register Here</a></p>
+
+        `;
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal(button) {
+            let modal = button.closest('.modal'); // Find the modal to close
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Parishkriti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('./img/i6.jpg') no-repeat center center/cover;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .logo img {
+            height: 100px;
+            margin-right: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            padding: 10px 71px 10px 10px;
+            margin: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 64, 129, 0.7);
+        }
+
+        /* Rectangular Box Below Navbar */
+        .rectangle-box {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+        }
+
+        .rectangle-box h2 {
+            font-size: 28px;
+            color: #ff4081;
+            margin: 0;
+        }
+
+        /* Contact Section Layout */
+        .contact-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 146px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Left Side - Google Map */
+        .map-container {
+            flex: 1;
+            text-align: center;
+            padding-right: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+        }
+
+        /* Right Side - Contact Info */
+        .contact-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .contact-info h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff4081, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: #ff4081;
+        }
+
+        .contact-info a {
+            color: #ff4081;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+
+            <img src="./img/logo.png" alt="Parishkriti Logo">
+            Parishkriti
+
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="event.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Contact Section -->
+    <div class="contact-container">
+        <!-- Left Side: Google Map -->
+
+
+        <!-- Right Side: Contact Info -->
+        <div class="contact-info">
+            <h1>Contact Us</h1>
+            <p><i class="fas fa-map-marker-alt"></i> SSGMCE, Khamgaon Road, Shegaon, 444203</p>
+            <p><i class="fas fa-phone"></i> Dr M. A. Dande - 9423619555</p>
+            <p><i class="fas fa-phone"></i> Gayatri Deshmukh - 8669055047</p>
+            <p><i class="fas fa-envelope"></i> parishkriti.dbar@gmail.com</p>
+            <p><i class="fas fa-envelope"></i> parishkriti@ssgmce.ac.in</p>
+            <p>Designed by
+                <a href="https://www.linkedin.com/in/sakshi-nimbolkar-a27684230" target="_blank">Sakshi Nimbolkar</a> &
+                <a href="https://www.linkedin.com/in/gauri-chiddarwar-0452bb206" target="_blank">Gauri Chiddarwar</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>
